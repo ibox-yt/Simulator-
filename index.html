@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🪵 Lumbermill Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating log particles container -->
+  <div id="particles"></div>
+
+  <div class="game-wrapper">
+
+    <!-- LEFT PANEL: Stats + Click Area -->
+    <aside class="panel panel-left">
+      <div class="mill-header">
+        <h1>🪵 LumberMill</h1>
+        <p class="subtitle">Chop. Upgrade. Dominate the forest.</p>
+      </div>
+
+      <div class="resource-box">
+        <div class="resource-main">
+          <span id="woodCount">0</span>
+          <span class="resource-label">logs</span>
+        </div>
+        <div class="resource-rates">
+          <span>🖱️ <b id="woodPerClick">1</b> / click</span>
+          <span>⏱️ <b id="woodPerSec">0</b> / sec</span>
+        </div>
+        <div class="resource-rates">
+          <span>📦 Total: <b id="totalWood">0</b></span>
+          <span>🏆 Prestige: <b id="prestigeCount">0</b>×</span>
+        </div>
+      </div>
+
+      <!-- Big chop button -->
+      <div class="chop-area">
+        <button id="chopBtn" class="chop-btn">
+          <span class="chop-icon">🪓</span>
+          <span class="chop-text">CHOP!</span>
+        </button>
+        <p class="chop-hint">Click to chop wood manually</p>
+      </div>
+
+      <!-- Milestones -->
+      <div class="milestone-box">
+        <h3>🎯 Milestones</h3>
+        <div id="milestoneList" class="milestone-list"></div>
+      </div>
+    </aside>
+
+    <!-- MIDDLE: Workers Tab + Upgrades Tab -->
+    <main class="panel panel-center">
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="workers">👷 Workers</button>
+        <button class="tab-btn" data-tab="upgrades">⬆️ Upgrades</button>
+        <button class="tab-btn" data-tab="tools">🔧 Tools</button>
+        <button class="tab-btn" data-tab="prestige">✨ Prestige</button>
+      </div>
+
+      <!-- WORKERS TAB -->
+      <div class="tab-content active" id="tab-workers">
+        <p class="tab-desc">Hire workers to automatically chop wood over time.</p>
+        <div id="workerList" class="card-grid"></div>
+      </div>
+
+      <!-- UPGRADES TAB -->
+      <div class="tab-content" id="tab-upgrades">
+        <p class="tab-desc">Purchase upgrades to boost your woodcutting power.</p>
+        <div id="upgradeList" class="card-grid"></div>
+      </div>
+
+      <!-- TOOLS TAB -->
+      <div class="tab-content" id="tab-tools">
+        <p class="tab-desc">Craft and buy tools that multiply your output.</p>
+        <div id="toolList" class="card-grid"></div>
+      </div>
+
+      <!-- PRESTIGE TAB -->
+      <div class="tab-content" id="tab-prestige">
+        <p class="tab-desc">Reset everything for a permanent multiplier bonus!</p>
+        <div class="prestige-info">
+          <div class="prestige-stat">Current multiplier: <b id="prestigeMultiplier">1×</b></div>
+          <div class="prestige-stat">Next multiplier: <b id="nextPrestigeMultiplier">1.5×</b></div>
+          <div class="prestige-stat">Logs needed: <b id="prestigeRequired">10,000</b></div>
+          <div class="prestige-stat">You have: <b id="prestigeCurrentWood">0</b> total logs</div>
+        </div>
+        <button id="prestigeBtn" class="prestige-btn" disabled>🌟 Prestige Reset</button>
+        <p class="prestige-warning">⚠️ This resets ALL progress except prestige bonuses!</p>
+        <div class="prestige-rewards">
+          <h3>🏅 Prestige Rewards</h3>
+          <div id="prestigeRewardList"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL: News / Log feed -->
+    <aside class="panel panel-right">
+      <h3>📰 Mill Journal</h3>
+      <div id="newsLog" class="news-log">
+        <div class="news-item intro">Welcome to your Lumbermill! Click CHOP to begin.</div>
+      </div>
+      <div class="stats-panel">
+        <h3>📊 Statistics</h3>
+        <div id="statsList" class="stats-list"></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
