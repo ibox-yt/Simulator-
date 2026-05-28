@@ -8,16 +8,38 @@
 </head>
 <body>
 
+  <!-- Pixel art background scenery -->
+  <div class="px-bg">
+    <div class="px-sky"></div>
+    <div class="px-mountain"></div>
+    <div class="px-ground"></div>
+    <div class="px-cloud px-cloud-1"></div>
+    <div class="px-cloud px-cloud-2"></div>
+    <div class="px-cloud px-cloud-3"></div>
+    <div class="px-bird px-bird-1"></div>
+    <div class="px-bird px-bird-2"></div>
+  </div>
+
   <!-- Floating log particles container -->
   <div id="particles"></div>
 
+  <!-- Achievement toast stack (top-right) -->
+  <div id="achievementStack"></div>
+
   <div class="game-wrapper">
 
-    <!-- LEFT PANEL: Stats + Click Area -->
+    <!-- LEFT PANEL: Stats + Chop Scene -->
     <aside class="panel panel-left">
       <div class="mill-header">
-        <h1>🪵 LumberMill</h1>
-        <p class="subtitle">Chop. Upgrade. Dominate the forest.</p>
+        <div class="px-title-bar">
+          <div class="px-logo">
+            <div class="px-log-stack"></div>
+          </div>
+          <div>
+            <h1>LumberMill</h1>
+            <p class="subtitle">Chop. Upgrade. Dominate the forest.</p>
+          </div>
+        </div>
       </div>
 
       <div class="resource-box">
@@ -31,33 +53,77 @@
         </div>
         <div class="resource-rates">
           <span>📦 Total: <b id="totalWood">0</b></span>
-          <span>🏆 Prestige: <b id="prestigeCount">0</b>×</span>
+          <span>✨ Prestige: <b id="prestigeCount">0</b>×</span>
         </div>
       </div>
 
-      <!-- Big chop button -->
-      <div class="chop-area">
-        <button id="chopBtn" class="chop-btn">
-          <span class="chop-icon">🪓</span>
-          <span class="chop-text">CHOP!</span>
+      <!-- Pixel art chop scene -->
+      <div class="chop-scene-wrap">
+        <div class="chop-scene" id="chopScene">
+          <!-- Sky / background elements drawn in CSS -->
+          <div class="scene-ground"></div>
+          <div class="scene-stump"></div>
+          <!-- Animated tree -->
+          <div class="scene-tree" id="sceneTree">
+            <div class="tree-trunk"></div>
+            <div class="tree-top">
+              <div class="tree-leaf tree-leaf-1"></div>
+              <div class="tree-leaf tree-leaf-2"></div>
+              <div class="tree-leaf tree-leaf-3"></div>
+            </div>
+          </div>
+          <!-- Pixel lumberjack -->
+          <div class="lumberjack" id="lumberjack">
+            <div class="lj-body">
+              <div class="lj-head">
+                <div class="lj-hat"></div>
+                <div class="lj-face"></div>
+              </div>
+              <div class="lj-torso"></div>
+              <div class="lj-arm lj-arm-r" id="ljArmR">
+                <div class="lj-axe"></div>
+              </div>
+              <div class="lj-arm lj-arm-l"></div>
+              <div class="lj-legs">
+                <div class="lj-leg lj-leg-l"></div>
+                <div class="lj-leg lj-leg-r"></div>
+              </div>
+            </div>
+          </div>
+          <!-- Log chunks that fly off -->
+          <div class="log-chunks" id="logChunks"></div>
+          <!-- Idle auto-workers -->
+          <div class="auto-workers" id="autoWorkers"></div>
+        </div>
+        <button id="chopBtn" class="chop-btn pixel-btn">
+          <span class="chop-text">⚡ CHOP!</span>
         </button>
         <p class="chop-hint">Click to chop wood manually</p>
       </div>
 
       <!-- Milestones -->
       <div class="milestone-box">
-        <h3>🎯 Milestones</h3>
+        <h3 class="px-heading">🏅 Achievements</h3>
         <div id="milestoneList" class="milestone-list"></div>
       </div>
     </aside>
 
-    <!-- MIDDLE: Workers Tab + Upgrades Tab -->
+    <!-- MIDDLE: Tabs -->
     <main class="panel panel-center">
       <div class="tab-bar">
         <button class="tab-btn active" data-tab="workers">👷 Workers</button>
         <button class="tab-btn" data-tab="upgrades">⬆️ Upgrades</button>
         <button class="tab-btn" data-tab="tools">🔧 Tools</button>
         <button class="tab-btn" data-tab="prestige">✨ Prestige</button>
+      </div>
+
+      <!-- BULK BUY selector -->
+      <div class="bulk-bar">
+        <span class="bulk-label">Buy:</span>
+        <button class="bulk-btn active" data-qty="1">×1</button>
+        <button class="bulk-btn" data-qty="10">×10</button>
+        <button class="bulk-btn" data-qty="100">×100</button>
+        <button class="bulk-btn" data-qty="max">Max</button>
       </div>
 
       <!-- WORKERS TAB -->
@@ -87,7 +153,7 @@
           <div class="prestige-stat">Logs needed: <b id="prestigeRequired">10,000</b></div>
           <div class="prestige-stat">You have: <b id="prestigeCurrentWood">0</b> total logs</div>
         </div>
-        <button id="prestigeBtn" class="prestige-btn" disabled>🌟 Prestige Reset</button>
+        <button id="prestigeBtn" class="prestige-btn pixel-btn" disabled>🌟 Prestige Reset</button>
         <p class="prestige-warning">⚠️ This resets ALL progress except prestige bonuses!</p>
         <div class="prestige-rewards">
           <h3>🏅 Prestige Rewards</h3>
@@ -96,14 +162,14 @@
       </div>
     </main>
 
-    <!-- RIGHT PANEL: News / Log feed -->
+    <!-- RIGHT PANEL: News + Stats -->
     <aside class="panel panel-right">
-      <h3>📰 Mill Journal</h3>
+      <h3 class="px-heading">📰 Mill Journal</h3>
       <div id="newsLog" class="news-log">
         <div class="news-item intro">Welcome to your Lumbermill! Click CHOP to begin.</div>
       </div>
       <div class="stats-panel">
-        <h3>📊 Statistics</h3>
+        <h3 class="px-heading">📊 Statistics</h3>
         <div id="statsList" class="stats-list"></div>
       </div>
     </aside>
@@ -113,4 +179,3 @@
   <script src="game.js"></script>
 </body>
 </html>
-<!-- Lumbermill Simulator v1.0 -->
