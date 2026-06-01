@@ -1,5 +1,5 @@
 // ===================================================
-//  LUMBERMILL SIMULATOR  v2.1 — Bug-fixed Edition
+//  LUMBERMILL SIMULATOR  v2.2 — Bug-fix & Polish
 //  Pixel Art | Animations | Achievement Toasts | Bulk Buy
 // ===================================================
 
@@ -192,9 +192,12 @@ _chopBtn.addEventListener('click', function(e) {
 
   var wc = $id('woodCount');
   wc.classList.remove('bump');
-  // Force reflow so the CSS transition restarts
-  void wc.offsetWidth;
+  void wc.offsetWidth; // force reflow so animation restarts
   wc.classList.add('bump');
+  wc.addEventListener('animationend', function onBumpEnd() {
+    wc.removeEventListener('animationend', onBumpEnd);
+    wc.classList.remove('bump');
+  });
 
   updateDisplay();
   checkMilestones();
@@ -692,20 +695,21 @@ function renderStats() {
 function refreshAffordability() {
   var btns = document.querySelectorAll('.card-buy-btn');
   for (var i = 0; i < btns.length; i++) {
-    var btn = btns[i];
-    var id  = btn.dataset.id;
+    var btn    = btns[i];
+    var id     = btn.dataset.id;
     if (!id) continue;
 
     var card   = btn.closest ? btn.closest('.card') : null;
     var costEl = card ? card.querySelector('.card-cost') : null;
+    var k, can;
 
     // Workers
     var worker = null;
-    for (var j = 0; j < WORKERS.length; j++) { if (WORKERS[j].id === id) { worker = WORKERS[j]; break; } }
+    for (k = 0; k < WORKERS.length; k++) { if (WORKERS[k].id === id) { worker = WORKERS[k]; break; } }
     if (worker) {
       var qty  = resolveQty(worker);
       var cost = (qty > 0) ? workerBulkCost(worker, qty) : workerCostAt(worker, getWorkerCount(worker.id));
-      var can  = state.wood >= cost && qty > 0;
+      can = state.wood >= cost && qty > 0;
       btn.disabled = !can;
       if (costEl) {
         costEl.textContent = '🪵 ' + formatNum(cost);
@@ -723,9 +727,9 @@ function refreshAffordability() {
 
     // Upgrades
     var upg = null;
-    for (var j = 0; j < UPGRADES.length; j++) { if (UPGRADES[j].id === id) { upg = UPGRADES[j]; break; } }
+    for (k = 0; k < UPGRADES.length; k++) { if (UPGRADES[k].id === id) { upg = UPGRADES[k]; break; } }
     if (upg && !state.upgrades[id]) {
-      var can = state.wood >= upg.cost;
+      can = state.wood >= upg.cost;
       btn.disabled = !can;
       if (costEl) costEl.className = 'card-cost ' + (can ? 'affordable' : 'unaffordable');
       continue;
@@ -733,9 +737,9 @@ function refreshAffordability() {
 
     // Tools
     var tool = null;
-    for (var j = 0; j < TOOLS.length; j++) { if (TOOLS[j].id === id) { tool = TOOLS[j]; break; } }
+    for (k = 0; k < TOOLS.length; k++) { if (TOOLS[k].id === id) { tool = TOOLS[k]; break; } }
     if (tool && !state.tools[id]) {
-      var can = state.wood >= tool.cost;
+      can = state.wood >= tool.cost;
       btn.disabled = !can;
       if (costEl) costEl.className = 'card-cost ' + (can ? 'affordable' : 'unaffordable');
     }
@@ -781,9 +785,12 @@ document.querySelectorAll('.tab-btn').forEach(function(btn) {
 });
 
 // ===================================================
-//  GAME LOOP — ticks every 100ms
+//  GAME LOOP — ticks every 100ms for smooth WPS
+//  milestone check runs every 1s (less overhead)
 // ===================================================
-var _lastTick = Date.now();
+var _lastTick      = Date.now();
+var _milestoneTimer = 0;
+
 setInterval(function() {
   var now = Date.now();
   var dt  = (now - _lastTick) / 1000;
@@ -794,9 +801,16 @@ setInterval(function() {
     state.wood      += wps * dt;
     state.totalWood += wps * dt;
   }
+
   updateDisplay();
-  checkMilestones();
   refreshAffordability();
+
+  // Only check milestones once per second to reduce overhead
+  _milestoneTimer += dt;
+  if (_milestoneTimer >= 1) {
+    _milestoneTimer = 0;
+    checkMilestones();
+  }
 }, 100);
 
 // ===================================================

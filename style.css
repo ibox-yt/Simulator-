@@ -1,9 +1,9 @@
 /* =====================================================
-   LUMBERMILL SIMULATOR — PIXEL ART EDITION  v2.1
+   LUMBERMILL SIMULATOR — PIXEL ART EDITION  v2.2
    ===================================================== */
 
-/* Pixel font with solid fallback */
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+/* NOTE: Press Start 2P is loaded via <link> in index.html (non-blocking).
+   No @import here to avoid render-blocking. */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -303,9 +303,14 @@ h1 {
   color: var(--gold);
   text-shadow: 2px 2px 0 #7a5000, 0 0 10px rgba(240,192,64,0.35);
   display: inline-block;
-  transition: transform 0.08s;
+  transition: transform 0.12s ease-out;
 }
-#woodCount.bump { transform: scale(1.2); }
+#woodCount.bump { animation: woodBump 0.25s ease-out forwards; }
+@keyframes woodBump {
+  0%   { transform: scale(1);   }
+  45%  { transform: scale(1.22); }
+  100% { transform: scale(1);   }
+}
 .resource-label { font-size: 8px; color: var(--text-dim); }
 .resource-rates {
   display: flex;
